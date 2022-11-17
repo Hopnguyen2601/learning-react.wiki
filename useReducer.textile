@@ -48,3 +48,76 @@ The reducer function and the initial state are then passed to the useReducer() H
 If we want to change our current state, we call the dispatch function and pass this function an action. In our current example, we achieve this by clicking one of the two buttons, which will either dispatch the { type: "INCREMENT" } (to increase the counter) action or { type: "DECREMENT" } (to decrease the counter) action.
 
 If an action has been dispatched, a new state is created, and React will trigger a re-render. The new state will now be accessible in the new state variable, which is returned by the reducer function. If, however, the same state is returned from the reducer function, no re-render will be triggered.
+
+
+<pre><code>
+import React from 'react';
+
+const initialTodos = [
+  {
+    id: 'a',
+    task: 'Learn React',
+    complete: false,
+  },
+  {
+    id: 'b',
+    task: 'Learn Firebase',
+    complete: false,
+  },
+];
+
+const todoReducer = (state, action) => {
+  switch (action.type) {
+    case 'DO_TODO':
+      return state.map(todo => {
+        if (todo.id === action.id) {
+          return { ...todo, complete: true };
+        } else {
+          return todo;
+        }
+      });
+    case 'UNDO_TODO':
+      return state.map(todo => {
+        if (todo.id === action.id) {
+          return { ...todo, complete: false };
+        } else {
+          return todo;
+        }
+      });
+    default:
+      return state;
+  }
+};
+
+const App = () => {
+  const [todos, dispatch] = React.useReducer(
+    todoReducer,
+    initialTodos
+  );
+
+  const handleChange = todo => {
+    dispatch({
+      type: todo.complete ? 'UNDO_TODO' : 'DO_TODO',
+      id: todo.id,
+    });
+  };
+
+  return (
+    <ul>
+      {todos.map(todo => (
+        <li key={todo.id}>
+          <label>
+            <input
+              type="checkbox"
+              checked={todo.complete}
+              onChange={() => handleChange(todo)}
+            />
+            {todo.task}
+          </label>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+export default App;</code></pre>
