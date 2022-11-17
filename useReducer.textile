@@ -39,3 +39,11 @@ const Counter = () => {
 };
 
 export default Counter;</code></pre>
+
+We have defined the initial state initialState and the reducer function reducerFunction. The initial state only consists of an object that holds a count property with initial value 0. On the other hand, the reducer function expects a state and an action, which are later passed to the reducer function by calling the dispatch function. These two parameters will then create a new state.
+
+The reducer function and the initial state are then passed to the useReducer() Hook, which will return a tuple. The tuple consists of two values. The first element will portray the current state in this particular rendering phase, and the second value will be the dispatch function.
+
+If we want to change our current state, we call the dispatch function and pass this function an action. In our current example, we achieve this by clicking one of the two buttons, which will either dispatch the { type: "INCREMENT" } (to increase the counter) action or { type: "DECREMENT" } (to decrease the counter) action.
+
+If an action has been dispatched, a new state is created, and React will trigger a re-render. The new state will now be accessible in the new state variable, which is returned by the reducer function. If, however, the same state is returned from the reducer function, no re-render will be triggered.
