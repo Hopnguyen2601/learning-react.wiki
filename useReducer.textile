@@ -4,10 +4,10 @@ Managing complex states#
 The useReducer() Hook is an alternative solution for useState() and allows us to manage more complex states. 
 
 The reducer function is called by executing a dispatch function, that in turn receives an action. The action is an object which always has a type property and often a payload property attached. From this action and the previous state, the reducer function can then create the new state. We can summarize this in the following form:
-`(oldState, action) => newState`
+<pre><code>(oldState, action) => newState</code></pre>
 
 The useReducer() Hook has the following form:
-const [state, dispatch] = useReducer(reducerFunc, initialState, initFunc);
+<pre><code>const [state, dispatch] = useReducer(reducerFunc, initialState, initFunc);</code></pre>
 
 <pre><code>import React, { useReducer } from 'react';
 
