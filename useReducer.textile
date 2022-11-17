@@ -31,14 +31,15 @@ const Counter = () => {
 
   return (
     <div>
-      <h1>{state.count}</h1>
-      <button onClick={() => dispatch({ type: 'INCREMENT' })}>+</button>
       <button onClick={() => dispatch({ type: 'DECREMENT' })}>-</button>
+      <span>{state.count}</span>
+      <button onClick={() => dispatch({ type: 'INCREMENT' })}>+</button>
     </div>
   );
 };
 
-export default Counter;</code></pre>
+export default Counter;
+</code></pre>
 
 We have defined the initial state initialState and the reducer function reducerFunction. The initial state only consists of an object that holds a count property with initial value 0. On the other hand, the reducer function expects a state and an action, which are later passed to the reducer function by calling the dispatch function. These two parameters will then create a new state.
 
