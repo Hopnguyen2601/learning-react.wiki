@@ -9,7 +9,7 @@ The reducer function is called by executing a dispatch function, that in turn re
 The useReducer() Hook has the following form:
 const [state, dispatch] = useReducer(reducerFunc, initialState, initFunc);
 
-`import React, { useReducer } from 'react';
+<pre><code>import React, { useReducer } from 'react';
 
 const initialState = {
   count: 0,
@@ -38,5 +38,4 @@ const Counter = () => {
   );
 };
 
-export default Counter;`
-
+export default Counter;</code></pre>
